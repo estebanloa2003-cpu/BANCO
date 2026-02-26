@@ -1,0 +1,84 @@
+# ============================================================================
+# CONFIGURACIÓN DE MARIADB PARA BANCO DE SANGRE
+# ============================================================================
+# Este archivo debe agregarse o modificarse en:
+# - Ubuntu/Debian: /etc/mysql/mariadb.conf.d/50-server.cnf
+# - CentOS/RHEL: /etc/my.cnf.d/server.cnf
+# ============================================================================
+
+[mysqld]
+
+# ============================================================================
+# CONFIGURACIÓN DE RED
+# ============================================================================
+# IMPORTANTE: Cambiar bind-address para aceptar conexiones remotas
+# Por defecto está en 127.0.0.1 (solo local)
+# Cambiar a 0.0.0.0 para aceptar de cualquier IP
+# O especificar una IP específica de la red local
+bind-address = 0.0.0.0
+
+# Puerto por defecto de MariaDB
+port = 3306
+
+# ============================================================================
+# CONFIGURACIÓN DE SEGURIDAD
+# ============================================================================
+# Skip reverse DNS lookup para conexiones más rápidas
+skip-name-resolve
+
+# Deshabilitar LOCAL INFILE por seguridad
+local-infile = 0
+
+# ============================================================================
+# CONFIGURACIÓN DE RENDIMIENTO
+# ============================================================================
+# Buffer pool size (ajustar según RAM disponible)
+# Recomendado: 70-80% de la RAM para servidores dedicados
+innodb_buffer_pool_size = 256M
+
+# Tamaño de log files
+innodb_log_file_size = 64M
+
+# Máximo de conexiones simultáneas
+max_connections = 200
+
+# Query cache (útil para lecturas repetitivas)
+query_cache_type = 1
+query_cache_size = 32M
+query_cache_limit = 2M
+
+# Tabla temporal en memoria
+tmp_table_size = 32M
+max_heap_table_size = 32M
+
+# ============================================================================
+# CONFIGURACIÓN DE LOGS
+# ============================================================================
+# Log de errores
+log_error = /var/log/mysql/error.log
+
+# Log de consultas lentas (opcional, para debugging)
+# slow_query_log = 1
+# slow_query_log_file = /var/log/mysql/slow-query.log
+# long_query_time = 2
+
+# ============================================================================
+# CONFIGURACIÓN DE CHARACTER SET
+# ============================================================================
+character-set-server = utf8mb4
+collation-server = utf8mb4_unicode_ci
+
+# ============================================================================
+# NOTAS DE SEGURIDAD:
+# ============================================================================
+# 1. Después de modificar bind-address, reinicia MariaDB:
+#    sudo systemctl restart mariadb
+#
+# 2. Configura el firewall para permitir acceso solo desde nodos Apache:
+#    sudo ufw allow from 192.168.1.101 to any port 3306
+#    sudo ufw allow from 192.168.1.102 to any port 3306
+#
+# 3. Usa contraseñas fuertes para usuarios de base de datos
+#
+# 4. Considera usar SSL/TLS para conexiones a la base de datos
+# ============================================================================

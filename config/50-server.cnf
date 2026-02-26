@@ -1,0 +1,100 @@
+# =====================================================
+# CONFIGURACIÓN MARIADB - BANCO DE SANGRE
+# =====================================================
+# Este archivo debe copiarse a: /etc/mysql/mariadb.conf.d/50-server.cnf
+# o agregarse a: /etc/mysql/my.cnf
+
+[server]
+
+[mysqld]
+
+# =====================================================
+# CONFIGURACIÓN DE RED
+# =====================================================
+# IMPORTANTE: Cambia bind-address para aceptar conexiones remotas
+# Por defecto, MariaDB solo escucha en localhost (127.0.0.1)
+# Cambiamos a 0.0.0.0 para aceptar desde cualquier IP
+
+# bind-address = 127.0.0.1  # <-- COMENTAR ESTA LÍNEA
+bind-address = 0.0.0.0      # <-- HABILITAR ESTA LÍNEA
+
+# Puerto por defecto
+port = 3306
+
+# =====================================================
+# CONFIGURACIÓN DE USUARIO Y PATHS
+# =====================================================
+user                    = mysql
+pid-file                = /run/mysqld/mysqld.pid
+socket                  = /run/mysqld/mysqld.sock
+basedir                 = /usr
+datadir                 = /var/lib/mysql
+tmpdir                  = /tmp
+
+# =====================================================
+# CONFIGURACIÓN DE LOGS
+# =====================================================
+# Log de errores
+log_error = /var/log/mysql/error.log
+
+# Log general (descomentar solo para debug)
+# general_log_file       = /var/log/mysql/mysql.log
+# general_log            = 1
+
+# Log de consultas lentas (recomendado para optimizar)
+slow_query_log         = 1
+slow_query_log_file    = /var/log/mysql/mysql-slow.log
+long_query_time        = 2
+
+# =====================================================
+# CONFIGURACIÓN DE RENDIMIENTO
+# =====================================================
+# Número máximo de conexiones simultáneas
+max_connections        = 200
+
+# Tamaño del buffer de conexión
+connect_timeout        = 10
+
+# Buffer pool de InnoDB (ajustar según RAM disponible)
+# Recomendado: 70-80% de la RAM total del servidor
+innodb_buffer_pool_size = 512M
+
+# Tamaño de log de InnoDB
+innodb_log_file_size   = 128M
+
+# Configuración de cache de consultas
+query_cache_size       = 64M
+query_cache_limit      = 2M
+query_cache_type       = 1
+
+# Configuración de tablas temporales
+tmp_table_size         = 64M
+max_heap_table_size    = 64M
+
+# =====================================================
+# CONFIGURACIÓN DE SEGURIDAD
+# =====================================================
+# Desactivar carga de archivos locales
+local_infile           = 0
+
+# Solo aceptar conexiones con SSL (opcional, comentado por defecto)
+# require_secure_transport = ON
+
+# =====================================================
+# CONFIGURACIÓN DE CARACTERES
+# =====================================================
+character-set-server  = utf8mb4
+collation-server      = utf8mb4_unicode_ci
+
+# =====================================================
+# OTRAS CONFIGURACIONES
+# =====================================================
+# Tiempo de espera interactivo
+wait_timeout           = 600
+interactive_timeout    = 600
+
+[embedded]
+
+[mariadb]
+
+[mariadb-10.5]
